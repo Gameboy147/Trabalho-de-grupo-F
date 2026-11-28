@@ -32,23 +32,19 @@ def mostrar_reservas(ordem):
     for i in range(len(dados_reservas)):
         print("\nReserva", i + 1)
         print("Nome:", dados_reservas[i][0])
-        print("Email:", dados_reservas[i][1])
-        print("Telemóvel:", dados_reservas[i][2])
-        print("Check-in:", dados_reservas[i][3])
-        print("Check-out:", dados_reservas[i][4])
-        print("Duração:", dados_reservas[i][5], "dias")
-        print("Hora de chegada:", dados_reservas[i][6])
-        print("Tipo de quarto:", dados_reservas[i][7])
-        print("Quarto:", dados_reservas[i][8])
-        print("Preço:", dados_reservas[i][9], "€")
-        print("Pedidos:", dados_reservas[i][10])
+        print("Check-in:", dados_reservas[i][1])
+        print("Check-out:", dados_reservas[i][2])
+        print("Duração:", dados_reservas[i][3], "dias")
+        print("Hora de chegada:", dados_reservas[i][4])
+        print("Tipo de quarto:", dados_reservas[i][5])
+        print("Quarto:", dados_reservas[i][6])
+        print("Preço:", dados_reservas[i][7], "€")
+        print("Pedidos:", dados_reservas[i][8])
 
 def inserir_reserva():
     print("\n--- CRIAR RESERVA ---")
 
     nome = input("Nome de quem fez a reserva: ")
-    email = input("Email de quem fez a reserva: ")
-    tele = input("Número de telemóvel de quem fez a reserva: ")
     check_in = input("Dia de chegada da reserva (dd/mm/yyyy): ")
     check_out = input("Dia de saída da reserva (dd/mm/yyyy): ")
     hora_chegada = input("Hora de chegada da reserva: ")
@@ -63,7 +59,7 @@ def inserir_reserva():
     dia_check_out = date(int(dia_check_out[2]), int(dia_check_out[1]), int(dia_check_out[0]))
     dia_diferenca = (dia_check_out - dia_check_in).days
 
-    reserva = [nome, email, tele, check_in, check_out, 
+    reserva = [nome, check_in, check_out, 
                       dia_diferenca, hora_chegada, tipo_quarto,
                       quarto, preco, pedidos]
 
@@ -104,41 +100,40 @@ def editar_reserva():
     if nome != "":
         reserva[0] = nome
 
-    email = input("Novo email (" + reserva[1] + "): ")
-    if email != "":
-        reserva[1] = email
-
-    tele = input("Novo telemóvel (" + reserva[2] + "): ")
-    if tele != "":
-        reserva[2] = tele
-
-    check_in = input("Novo check-in (" + reserva[3] + "): ")
+    check_in = input("Novo check-in (" + reserva[1] + "): ")
     if check_in != "":
-        reserva[3] = check_in
+        reserva[1] = check_in
 
-    check_out = input("Novo check-out (" + reserva[4] + "): ")
+    check_out = input("Novo check-out (" + reserva[2] + "): ")
     if check_out != "":
-        reserva[4] = check_out
+        reserva[2] = check_out
 
-    hora_chegada = input("Nova hora de chegada (" + reserva[6] + "): ")
+    dia_check_in = check_in.split("/")
+    dia_check_out = check_out.split("/")
+    dia_check_in = date(int(dia_check_in[2]), int(dia_check_in[1]), int(dia_check_in[0]))
+    dia_check_out = date(int(dia_check_out[2]), int(dia_check_out[1]), int(dia_check_out[0]))
+    dia_diferenca = (dia_check_out - dia_check_in).days
+    reserva[3] = dia_diferenca
+
+    hora_chegada = input("Nova hora de chegada (" + reserva[4] + "): ")
     if hora_chegada != "":
-        reserva[6] = hora_chegada
+        reserva[4] = hora_chegada
 
-    tipo_quarto = input("Novo tipo de quarto (" + reserva[7] + "): ")
+    tipo_quarto = input("Novo tipo de quarto (" + reserva[5] + "): ")
     if tipo_quarto != "":
-        reserva[7] = tipo_quarto
+        reserva[5] = tipo_quarto
 
-    quarto = input("Novo quarto (" + reserva[8] + "): ")
+    quarto = input("Novo quarto (" + reserva[6] + "): ")
     if quarto != "":
-        reserva[8] = quarto
+        reserva[6] = quarto
 
-    preco = input("Novo preço (" + str(reserva[9]) + "): ")
+    preco = input("Novo preço (" + str(reserva[7]) + "): ")
     if preco != "":
-        reserva[9] = float(preco)
+        reserva[7] = float(preco)
 
-    pedidos = input("Novos pedidos (" + reserva[10] + "): ")
+    pedidos = input("Novos pedidos (" + reserva[8] + "): ")
     if pedidos != "":
-        reserva[10] = pedidos
+        reserva[8] = pedidos
 
     guardar_reservas()
 
