@@ -19,6 +19,30 @@ def carregar_reservas():
     else:
         dados_reservas = []
 
+def mostrar_reservas(ordem):
+    print("\n\n--- LISTA DE RESERVAS POR " + ordem.upper() + " ---")
+
+    if ordem == "data":
+        dados_reservas.sort(key=lambda x: x[3])
+    elif ordem == "nome":
+        dados_reservas.sort(key=lambda x: x[0])
+    elif ordem == "quarto":
+        dados_reservas.sort(key=lambda x: x[8])
+
+    for i in range(len(dados_reservas)):
+        print("\nReserva", i + 1)
+        print("Nome:", dados_reservas[i][0])
+        print("Email:", dados_reservas[i][1])
+        print("Telemóvel:", dados_reservas[i][2])
+        print("Check-in:", dados_reservas[i][3])
+        print("Check-out:", dados_reservas[i][4])
+        print("Duração:", dados_reservas[i][5], "dias")
+        print("Hora de chegada:", dados_reservas[i][6])
+        print("Tipo de quarto:", dados_reservas[i][7])
+        print("Quarto:", dados_reservas[i][8])
+        print("Preço:", dados_reservas[i][9], "€")
+        print("Pedidos:", dados_reservas[i][10])
+
 def inserir_reserva():
     print("\n--- CRIAR RESERVA ---")
 
@@ -50,24 +74,19 @@ def inserir_reserva():
     print("\nReserva inserida com sucesso!")
 
 def ver_reservas():
-    print("\n--- LISTA DE RESERVAS ---")
-
-    if len(dados_reservas) == 0:
-        print("Não existem reservas registadas.")
+    opcao = input("\nPor qual ordem quer ver as reservas? \n" \
+        "1. Por data\n" \
+        "2. Por nome\n" \
+        "3. Por quarto\n")
+    
+    if opcao == "1":
+        mostrar_reservas("data")
+    elif opcao == "2":
+        mostrar_reservas("nome")
+    elif opcao == "3":
+        mostrar_reservas("quarto")
     else:
-        for i in range(len(dados_reservas)):
-            print("\nReserva", i + 1)
-            print("Nome:", dados_reservas[i][0])
-            print("Email:", dados_reservas[i][1])
-            print("Telemóvel:", dados_reservas[i][2])
-            print("Check-in:", dados_reservas[i][3])
-            print("Check-out:", dados_reservas[i][4])
-            print("Duração:", dados_reservas[i][5], "dias")
-            print("Hora de chegada:", dados_reservas[i][6])
-            print("Tipo de quarto:", dados_reservas[i][7])
-            print("Quarto:", dados_reservas[i][8])
-            print("Preço:", dados_reservas[i][9], "€")
-            print("Pedidos:", dados_reservas[i][10])
+        print("Opção inválida!")
 
 def editar_reserva():
     numero = int(input("\nQual o número da reserva que quer editar? "))
