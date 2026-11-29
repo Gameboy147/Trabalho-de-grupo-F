@@ -29,7 +29,14 @@ quartos = [
 
 
 def _encontrar_quarto(id_quarto: int) -> dict | None:
-    """Procura e devolve o dicionário do quarto correspondente ao ID, ou None."""
+    """Procura um quarto pelo seu identificador numérico.
+
+    Args:
+        id_quarto: Identificador único do quarto a procurar.
+
+    Returns:
+        Dicionário com os dados do quarto se existir, ou None caso contrário.
+    """
     for quarto in quartos:
         if quarto["id"] == id_quarto:
             return quarto
@@ -37,7 +44,11 @@ def _encontrar_quarto(id_quarto: int) -> dict | None:
 
 
 def listar_quartos() -> None:
-    """Apresenta o inventário completo e os detalhes (tipo, cama, estado) dos quartos."""
+    """Exibe na consola o inventário e detalhes de todos os quartos.
+
+    Mostra o ID, o tipo de quarto, o tipo de cama e o estado atual de cada
+    quarto registado.
+    """
     print("\n=== INVENTÁRIO E DETALHES DOS QUARTOS ===")
     if not quartos:
         print("Não existem quartos registados.")
@@ -53,7 +64,12 @@ def listar_quartos() -> None:
 
 
 def criar_quarto() -> None:
-    """Operação CRUD (Create): adiciona um novo quarto ao inventário."""
+    """Cria e adiciona um novo quarto ao inventário através da consola.
+
+    Solicita o ID, o tipo de quarto e o tipo de cama ao utilizador, valida se
+    o ID é numérico e único, e regista o quarto com estado 'Disponível' e
+    histórico vazio.
+    """
     print("\n=== ADICIONAR QUARTO ===")
     try:
         id_quarto = int(input("Número/ID do quarto: ").strip())
@@ -84,7 +100,12 @@ def criar_quarto() -> None:
 
 
 def editar_estado_quarto() -> None:
-    """Operação CRUD (Update): altera o estado do quarto e regista hóspede se ocupado."""
+    """Atualiza o estado de um quarto existente e regista o histórico de hóspedes.
+
+    Apresenta a lista de quartos, lê o ID e o novo estado pretendido, valida
+    o estado e, caso passe a 'Ocupado', permite registar o nome da pessoa no
+    histórico do quarto.
+    """
     listar_quartos()
     if not quartos:
         return
@@ -132,7 +153,11 @@ def editar_estado_quarto() -> None:
 
 
 def ver_historico_quarto() -> None:
-    """Consulta o histórico de pessoas que estiveram ou estão em cada quarto."""
+    """Consulta e imprime o histórico de ocupação de um quarto específico.
+
+    Solicita o ID do quarto e lista todas as pessoas associadas ao histórico
+    desse quarto, ou informa caso não existam registos.
+    """
     print("\n=== HISTÓRICO DE OCUPAÇÃO DOS QUARTOS ===")
     if not quartos:
         print("Não existem quartos registados.")
@@ -158,7 +183,11 @@ def ver_historico_quarto() -> None:
 
 
 def remover_quarto() -> None:
-    """Operação CRUD (Delete): remove um quarto existente do inventário."""
+    """Remove um quarto do inventário a partir do seu ID.
+
+    Apresenta os quartos disponíveis, lê o ID indicado e elimina o registo
+    correspondente caso exista.
+    """
     listar_quartos()
     if not quartos:
         return
@@ -179,7 +208,11 @@ def remover_quarto() -> None:
 
 
 def menu_quartos() -> None:
-    """Executa o menu interativo na consola para gerir os quartos."""
+    """Apresenta e gere o ciclo principal do menu de quartos na consola.
+
+    Permite ao utilizador navegar entre as operações de listagem, criação,
+    edição de estado, consulta de histórico, remoção e saída.
+    """
     while True:
         print("\n--- GESTÃO DE QUARTOS ---")
         print("1. Visualizar todos os quartos (inventário, tipo, cama e estado)")
