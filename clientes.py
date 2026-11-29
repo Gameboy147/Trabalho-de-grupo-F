@@ -5,11 +5,27 @@ file = "lista_clientes.json"
 dados_clientes = []
 
 def guardar_clientes():
+    """
+    Guarda a lista de clientes num ficheiro JSON.
+
+    Escreve os dados dos clientes no ficheiro definido pela variável
+    'file', utilizando a codificação UTF-8 e preservando os caracteres
+    especiais.
+    """
     with open(file, "w", encoding="utf-8") as ficheiro:
         json.dump(dados_clientes, ficheiro, ensure_ascii=False)
         ficheiro.write("\n")
 
 def carregar_clientes():
+    """
+    Carrega os dados dos clientes a partir do ficheiro JSON.
+
+    Se o ficheiro existir, lê os dados e atualiza a lista global
+    'dados_clientes'. Caso contrário, inicializa a lista vazia.
+
+    Returns:
+        None
+    """
     global dados_clientes
 
     if os.path.exists(file):
@@ -19,6 +35,20 @@ def carregar_clientes():
         dados_clientes = []
 
 def mostrar_clientes(filtro=None):
+    """
+    Apresenta os clientes existentes na lista.
+
+    Permite mostrar todos os clientes ou apenas aqueles cujo nome
+    ou número de ID civil contenha o filtro indicado.
+
+    Args:
+        filtro (str, optional): Texto utilizado para filtrar os
+        clientes pelo nome ou número de ID civil.
+        Por defeito, None, apresentando todos os clientes.
+
+    Returns:
+        None
+    """
     global dados_clientes
     print("\n\n--- LISTA DE CLIENTES ---")
 
@@ -38,6 +68,15 @@ def mostrar_clientes(filtro=None):
 
 
 def inserir_cliente():
+    """
+    Solicita os dados de um novo cliente e adiciona-o à lista.
+
+    Recolhe o nome, número de ID civil, email e número de telemóvel
+    através do teclado. Guarda depois os dados no ficheiro JSON.
+
+    Returns:
+        None
+    """
     print("\n--- CRIAR CLIENTE ---")
 
     nome = input("Nome do cliente: ")
@@ -54,6 +93,16 @@ def inserir_cliente():
     print("\nCliente inserido com sucesso!")
 
 def ver_clientes():
+    """
+    Permite consultar os clientes de diferentes formas.
+
+    Apresenta um menu que permite escolher entre visualizar todos
+    os clientes, pesquisar por nome ou pesquisar por número de
+    ID civil.
+
+    Returns:
+        None
+    """
     opcao = input("\nQuais clientes quer ver? \n" \
         "1. Todos\n" \
         "2. Por nome\n" \
@@ -71,6 +120,16 @@ def ver_clientes():
         print("Opção inválida!")
 
 def editar_cliente():
+    """
+    Permite editar os dados de um cliente existente.
+
+    Solicita o número do cliente a editar e permite alterar o nome,
+    número de ID civil, email e telemóvel. Os campos deixados em
+    branco mantêm os valores anteriores.
+
+    Returns:
+        None
+    """
     numero = int(input("\nQual o número do cliente que quer editar? "))
 
     if numero < 1 or numero > len(dados_clientes):
@@ -104,6 +163,15 @@ def editar_cliente():
 
 
 def remover_cliente():
+    """
+    Permite eliminar um cliente da lista.
+
+    Solicita o número do cliente que o utilizador deseja eliminar.
+    Confirma a operação antes de proceder à remoção.
+
+    Returns:
+        None
+    """
     numero = int(input("\nQual o número do cliente que quer eliminar? "))
 
     if numero < 1 or numero > len(dados_clientes):
