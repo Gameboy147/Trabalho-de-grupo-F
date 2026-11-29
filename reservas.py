@@ -6,11 +6,27 @@ file = "lista_reservas.json"
 dados_reservas = []
 
 def guardar_reservas():
+    """
+    Guarda a lista de reservas num ficheiro JSON.
+
+    Escreve os dados das reservas no ficheiro definido pela variável
+    'file', utilizando a codificação UTF-8 e preservando os caracteres
+    especiais.
+    """
     with open(file, "w", encoding="utf-8") as ficheiro:
         json.dump(dados_reservas, ficheiro, ensure_ascii=False)
         ficheiro.write("\n")
 
 def carregar_reservas():
+    """
+    Carrega os dados das reservas a partir do ficheiro JSON.
+
+    Se o ficheiro existir, lê os dados e atualiza a lista global
+    'dados_reservas'. Caso contrário, inicializa a lista vazia.
+
+    Returns:
+        None
+    """
     global dados_reservas
 
     if os.path.exists(file):
@@ -20,6 +36,21 @@ def carregar_reservas():
         dados_reservas = []
 
 def mostrar_reservas(ordem):
+    """
+    Apresenta a lista de reservas ordenada segundo um critério escolhido.
+
+    Permite ordenar as reservas por data, nome do cliente ou quarto.
+    Para cada reserva, apresenta o nome, datas de check-in e check-out,
+    duração da estadia, hora de chegada, tipo de quarto, número do quarto,
+    preço e pedidos especiais.
+
+    Args:
+        ordem (str): Critério de ordenação das reservas. Pode ser
+        'data', 'nome' ou 'quarto'.
+
+    Returns:
+        None
+    """
     print("\n\n--- LISTA DE RESERVAS POR " + ordem.upper() + " ---")
 
     if ordem == "data":
@@ -42,6 +73,19 @@ def mostrar_reservas(ordem):
         print("Pedidos:", dados_reservas[i][8])
 
 def inserir_reserva():
+    """
+    Solicita os dados de uma nova reserva e adiciona-a à lista.
+
+    Recolhe o nome do cliente, datas de check-in e check-out,
+    hora de chegada, tipo de quarto, número do quarto, preço
+    e eventuais pedidos especiais.
+
+    Calcula automaticamente a duração da estadia, em dias,
+    e guarda a nova reserva no ficheiro JSON.
+
+    Returns:
+        None
+    """
     print("\n--- CRIAR RESERVA ---")
 
     nome = input("Nome de quem fez a reserva: ")
@@ -70,6 +114,15 @@ def inserir_reserva():
     print("\nReserva inserida com sucesso!")
 
 def ver_reservas():
+    """
+    Permite consultar as reservas segundo diferentes critérios.
+
+    Apresenta um menu que permite escolher entre visualizar
+    as reservas ordenadas por data, nome do cliente ou quarto.
+
+    Returns:
+        None
+    """
     opcao = input("\nPor qual ordem quer ver as reservas? \n" \
         "1. Por data\n" \
         "2. Por nome\n" \
@@ -85,6 +138,22 @@ def ver_reservas():
         print("Opção inválida!")
 
 def editar_reserva():
+    """
+    Permite editar os dados de uma reserva existente.
+
+    Solicita o número da reserva a editar e permite alterar
+    o nome do cliente, datas de check-in e check-out, hora
+    de chegada, tipo de quarto, número do quarto, preço
+    e pedidos especiais.
+
+    Recalcula automaticamente a duração da estadia após
+    a alteração das datas.
+
+    Os campos deixados em branco mantêm os valores anteriores.
+
+    Returns:
+        None
+    """
     numero = int(input("\nQual o número da reserva que quer editar? "))
 
     if numero < 1 or numero > len(dados_reservas):
@@ -141,6 +210,18 @@ def editar_reserva():
 
 
 def remover_reserva():
+    """
+    Remove uma reserva da lista após confirmação do utilizador.
+
+    Solicita o número da reserva a eliminar e pede uma confirmação.
+    Caso o utilizador confirme, remove a reserva da lista e atualiza
+    o ficheiro JSON.
+
+    Se o utilizador não confirmar, a operação é cancelada.
+
+    Returns:
+        None
+    """
     numero = int(input("\nQual o número da reserva que quer eliminar? "))
 
     if numero < 1 or numero > len(dados_reservas):
