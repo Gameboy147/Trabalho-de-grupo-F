@@ -1,4 +1,3 @@
-
 import json
 import os
 
@@ -17,16 +16,28 @@ Funcoes = {
 }
 
 
-# GUARDAR FUNCIONÁRIOS NO FICHEIRO
-
 def guardar_funcionarios():
+    """
+    Guarda a lista de funcionários no ficheiro JSON.
+
+    Abre o ficheiro no modo de escrita e grava os dados dos
+    funcionários, mantendo os caracteres portugueses e organizando
+    os dados de forma legível.
+    """
     with open(FICHEIRO, "w", encoding="utf-8") as ficheiro:
         json.dump(Dados_Funcionarios, ficheiro, ensure_ascii=False, indent=4)
 
 
-# CARREGAR FUNCIONÁRIOS DO FICHEIRO
-
 def carregar_funcionarios():
+    """
+    Carrega os funcionários guardados no ficheiro JSON.
+
+    Verifica se o ficheiro existe. Caso exista, lê os dados
+    e atualiza a lista Dados_Funcionarios.
+
+    Utiliza a variável global Dados_Funcionarios para que os
+    dados carregados fiquem disponíveis em todo o programa.
+    """
     global Dados_Funcionarios
 
     if os.path.exists(FICHEIRO):
@@ -35,6 +46,15 @@ def carregar_funcionarios():
 
 
 def inserir_funcionarios():
+    """
+    Permite criar e registar um novo funcionário.
+
+    Solicita ao utilizador o nome, idade, número de telemóvel,
+    função, salário e horário do funcionário.
+
+    Verifica se a função escolhida é válida, adiciona o funcionário
+    à lista Dados_Funcionarios e guarda os dados no ficheiro JSON.
+    """
     print("\n--- CRIAR FUNCIONÁRIO ---")
 
     NomeF = input("Nome do funcionário: ")
@@ -67,6 +87,16 @@ def inserir_funcionarios():
 
 
 def ver_funcionarios():
+    """
+    Apresenta a lista de funcionários registados.
+
+    Se a lista estiver vazia, informa o utilizador de que
+    não existem funcionários registados.
+
+    Caso contrário, percorre a lista e apresenta os dados
+    de cada funcionário, incluindo nome, idade, telemóvel,
+    função, salário e horário.
+    """
     print("\n--- LISTA DE FUNCIONÁRIOS ---")
 
     if len(Dados_Funcionarios) == 0:
@@ -83,6 +113,18 @@ def ver_funcionarios():
 
 
 def editar_funcionario():
+    """
+    Permite editar os dados de um funcionário já registado.
+
+    Apresenta a lista de funcionários e solicita o número
+    correspondente ao funcionário que se pretende editar.
+
+    Verifica se o número escolhido é válido. Permite alterar
+    os campos pretendidos, mantendo os restantes dados caso
+    o utilizador deixe os campos em branco.
+
+    No final, guarda as alterações no ficheiro JSON.
+    """
     ver_funcionarios()
 
     if len(Dados_Funcionarios) == 0:
@@ -136,6 +178,18 @@ def editar_funcionario():
 
 
 def eliminar_funcionario():
+    """
+    Permite eliminar um funcionário da lista de registos.
+
+    Apresenta a lista de funcionários e solicita o número
+    correspondente ao funcionário que se pretende eliminar.
+
+    Verifica se o número escolhido é válido e pede confirmação
+    antes de eliminar o funcionário.
+
+    Caso a operação seja confirmada, remove o funcionário da lista
+    e guarda os dados atualizados no ficheiro JSON.
+    """
     ver_funcionarios()
 
     if len(Dados_Funcionarios) == 0:
